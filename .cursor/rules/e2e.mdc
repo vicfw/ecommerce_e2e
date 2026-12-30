@@ -1,0 +1,16 @@
+---
+description: Playwright end-to-end testing conventions for ecommerce_e2e
+alwaysApply: true
+---
+
+# End-to-end test rules
+
+- This project contains Playwright scenarios for the local storefront, API, and admin. Keep each scenario in its own folder under `tests/` with one spec and a neighboring `README.md`.
+- Use one `test()` per scenario and keep the README sections in this order: What it checks; Workflow; Viewport; Data that must already exist; Rows this run writes and does not delete; How to run this folder only.
+- Storefront shopper flows use the 390×844 mobile viewport. Admin flows use a separate browser context at a width of at least 1280.
+- `global-setup.ts` tops up seeded SKUs. Add shared product slugs to `E2E_PRODUCT_SLUGS` in `tests/helpers`; do not depend on inventory left by earlier runs.
+- Prefer accessible role/name and label locators, then stable test IDs. Avoid brittle CSS selectors, sleeps, and test-only production workarounds.
+- When a test exposes an application bug, fix it in the owning project (`ecommerce_backend`, `ecommerce_frontend`, or `ecommerce_admin`) and keep the scenario asserting real behavior.
+- Preserve the configured local services and Zibal stub behavior. Do not point tests at production or reuse a normal API server when the config requires the stub.
+- Do not add desktop storefront coverage unless this rule is deliberately updated.
+- Use the existing Playwright scripts and package manager; avoid unrelated dependency or lockfile changes.
