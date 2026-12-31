@@ -2,11 +2,11 @@
 
 ## What it checks
 
-Without login, category and brand listing show the seeded sachet, mobile search reaches that product’s PDP, and a nonsense query shows **محصولی یافت نشد**.
+Without login, category and brand listing show the seeded sachet, the category filter dialog opens without the removed color filter, mobile search reaches that product’s PDP, and a nonsense query shows **محصولی یافت نشد**.
 
 ## Workflow
 
-One test, in order: open `/category/saffron` and assert the sachet name; open `/brands/aqeleh` and assert it again; on the homepage open mobile search (`aria-label` **جستجو در محصولات**), type `زعفران پاکتی`, open a suggestion to the PDP; open `/search?q=zzzz-no-such-product` and assert empty results.
+One test, in order: open `/category/saffron` and assert the sachet name; open the filter dialog and confirm its heading appears without a color option, then close it; open `/brands/aqeleh` and assert the name again; on the homepage open mobile search (`aria-label` **جستجو در محصولات**), type `زعفران پاکتی`, open a suggestion to the PDP; open `/search?q=zzzz-no-such-product` and assert empty results.
 
 ## Viewport
 

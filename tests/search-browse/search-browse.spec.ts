@@ -13,6 +13,10 @@ test("search and browse finds seeded sachet", async ({ browser }) => {
 
   await page.goto(`${SHOP}/category/saffron`);
   await expect(page.getByText(PRODUCT_NAME)).toBeVisible();
+  await page.getByRole("button", { name: "فیلتر ها" }).click();
+  await expect(page.getByRole("heading", { name: "فیلتر ها" })).toBeVisible();
+  await expect(page.getByText("رنگ", { exact: true })).toHaveCount(0);
+  await page.getByRole("button", { name: "بستن فیلترها" }).click();
 
   await page.goto(`${SHOP}/brands/aqeleh`);
   await expect(page.getByText(PRODUCT_NAME)).toBeVisible();
